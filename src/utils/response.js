@@ -9,7 +9,10 @@ function sendJson(response, statusCode, payload) {
 }
 
 function sendFile(response, filePath, contentType) {
-  response.writeHead(200, { "Content-Type": contentType });
+  response.writeHead(200, {
+    "Content-Type": contentType,
+    "Cache-Control": "no-cache",
+  });
   fs.createReadStream(filePath).pipe(response);
 }
 
